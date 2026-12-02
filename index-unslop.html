@@ -61,6 +61,7 @@
       border-bottom: 1px solid #ffffff3d;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 24px rgba(16, 59, 104, 0.25);
     }
 
     .header-inner {
@@ -168,11 +169,43 @@
     }
 
     .hero {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
       gap: 48px;
-      padding: 64px 0 80px;
+      padding: 64px 48px 80px;
+      margin: 0 -24px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(248,251,255,0.4) 100%);
+      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow: 0 8px 40px rgba(16, 59, 104, 0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(105,180,255,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      left: 10%;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,189,0,0.08) 0%, transparent 70%);
+      pointer-events: none;
     }
 
     .hero-content {
@@ -244,9 +277,19 @@
       place-items: center;
       min-height: 400px;
       padding: 32px;
-      border-radius: 16px;
-      background: linear-gradient(120deg, #f8fbff 0%, #e8f3ff 100%);
-      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #ffffff 0%, #f0f6ff 50%, #e2efff 100%);
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: 0 20px 60px rgba(16, 59, 104, 0.12), 0 4px 16px rgba(16, 59, 104, 0.06), inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0v60M0 30h60' stroke='%231769aa' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
+      pointer-events: none;
     }
 
     .workspace {
@@ -261,8 +304,14 @@
     .workspace-item {
       position: absolute;
       background: white;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(15, 20, 25, 0.08);
+      border: 1px solid rgba(211, 227, 245, 0.6);
+      box-shadow: 0 8px 24px rgba(16, 59, 104, 0.1), 0 2px 8px rgba(16, 59, 104, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .workspace-item:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 16px 40px rgba(16, 59, 104, 0.15), 0 4px 12px rgba(16, 59, 104, 0.08);
     }
 
     .code-snippet {
@@ -310,11 +359,17 @@
       width: 160px;
       height: 160px;
       padding: 20px;
-      border-radius: 16px;
-      background: white;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(15, 20, 25, 0.1);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: 0 16px 48px rgba(16, 59, 104, 0.15), 0 4px 16px rgba(16, 59, 104, 0.08), inset 0 1px 0 rgba(255,255,255,1);
       z-index: 1;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .logo-center:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 24px 64px rgba(16, 59, 104, 0.2), 0 8px 24px rgba(16, 59, 104, 0.1), inset 0 1px 0 rgba(255,255,255,1);
     }
 
     .logo-center img {
@@ -374,10 +429,30 @@
     }
 
     .card {
+      position: relative;
       padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
+      border: 1px solid rgba(211, 227, 245, 0.8);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #ffffff 0%, var(--surface) 100%);
+      box-shadow: 0 4px 20px rgba(16, 59, 104, 0.06), 0 1px 4px rgba(16, 59, 104, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(23, 105, 170, 0.2);
+      box-shadow: 0 12px 40px rgba(16, 59, 104, 0.1), 0 4px 12px rgba(16, 59, 104, 0.06);
     }
 
     .card h3 {
@@ -397,13 +472,20 @@
     .icon {
       display: grid;
       place-items: center;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       margin-bottom: 16px;
-      border-radius: 8px;
-      background: var(--blue-pale);
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--blue-pale) 0%, #dcecff 100%);
       color: var(--blue);
       font-size: 1.125rem;
+      box-shadow: 0 2px 8px rgba(23, 105, 170, 0.1), inset 0 1px 0 rgba(255,255,255,0.6);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover .icon {
+      transform: scale(1.05);
+      box-shadow: 0 4px 16px rgba(23, 105, 170, 0.15), inset 0 1px 0 rgba(255,255,255,0.8);
     }
 
     .values {
@@ -415,12 +497,20 @@
 
     .tag {
       padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
+      border: 1px solid rgba(211, 227, 245, 0.8);
+      border-radius: 8px;
+      background: linear-gradient(145deg, #ffffff 0%, var(--surface) 100%);
       color: var(--secondary);
       font-size: 0.8125rem;
       font-weight: 500;
+      box-shadow: 0 1px 4px rgba(16, 59, 104, 0.04);
+      transition: all 0.15s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      box-shadow: 0 2px 8px rgba(23, 105, 170, 0.1);
     }
 
     .focus-card {
@@ -428,8 +518,13 @@
     }
 
     .focus-card .icon {
-      background: #fff1cb;
+      background: linear-gradient(145deg, #fff1cb 0%, #ffe8b0 100%);
       color: #a96600;
+      box-shadow: 0 2px 8px rgba(245, 130, 18, 0.15), inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    .focus-card:hover .icon {
+      box-shadow: 0 4px 16px rgba(245, 130, 18, 0.2), inset 0 1px 0 rgba(255,255,255,0.8);
     }
 
     .structure {
@@ -457,18 +552,20 @@
       gap: 12px;
       width: 100%;
       padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
+      border: 1px solid rgba(211, 227, 245, 0.8);
+      border-radius: 12px;
+      background: linear-gradient(145deg, #ffffff 0%, var(--surface) 100%);
       text-align: left;
       font-family: inherit;
       cursor: pointer;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      box-shadow: 0 2px 8px rgba(16, 59, 104, 0.04);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
     }
 
     .structure-item:hover {
-      border-color: #c5d4e3;
-      box-shadow: 0 2px 8px rgba(15, 20, 25, 0.08);
+      border-color: rgba(23, 105, 170, 0.3);
+      box-shadow: 0 8px 24px rgba(16, 59, 104, 0.1), 0 2px 8px rgba(16, 59, 104, 0.06);
+      transform: translateY(-2px);
     }
 
     .structure-item:focus-visible {
@@ -488,7 +585,12 @@
 
     .structure-item.lead {
       border-color: #b9d6f3;
-      background: #eef6ff;
+      background: linear-gradient(145deg, #f0f7ff 0%, #e8f3ff 100%);
+      box-shadow: 0 4px 16px rgba(23, 105, 170, 0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .structure-item.lead:hover {
+      box-shadow: 0 12px 32px rgba(23, 105, 170, 0.12), inset 0 1px 0 rgba(255,255,255,0.9);
     }
 
     .avatar {
@@ -498,10 +600,11 @@
       width: 64px;
       height: 64px;
       border-radius: 10px;
-      background: var(--blue-pale);
+      background: linear-gradient(145deg, var(--blue-pale) 0%, #dcecff 100%);
       color: var(--blue);
       font-size: 1.5rem;
       overflow: hidden;
+      box-shadow: 0 2px 8px rgba(23, 105, 170, 0.1);
     }
 
     .avatar img {
@@ -660,15 +763,42 @@
     }
 
     .cta {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      padding: 32px;
-      border-radius: 12px;
-      background: #123f70;
+      padding: 40px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #123f70 0%, #0d2d52 50%, #123f70 100%);
       color: white;
-      border: 1px solid #ffffff1a;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 16px 48px rgba(16, 59, 104, 0.25), 0 4px 16px rgba(16, 59, 104, 0.15), inset 0 1px 0 rgba(255,255,255,0.1);
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,189,0,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -5%;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(105,180,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
     }
 
     .cta h2 {
@@ -691,28 +821,34 @@
     }
 
     .cta a {
-      padding: 10px 16px;
-      border-radius: 8px;
-      background: var(--accent);
+      position: relative;
+      z-index: 1;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--accent) 0%, #e6a800 100%);
       color: #102b4b;
       text-decoration: none;
       font-size: 0.875rem;
-      font-weight: 500;
-      transition: background 0.15s;
-    }
-
-    .cta a.cta-secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(255, 189, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .cta a:hover {
-      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 189, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    .cta a.cta-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
     }
 
     .cta a.cta-secondary:hover {
       background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255,255,255,0.2);
     }
 
     footer {
@@ -787,7 +923,9 @@
       .hero {
         grid-template-columns: 1fr;
         gap: 32px;
-        padding: 40px 0 56px;
+        padding: 40px 24px 56px;
+        margin: 0 -16px;
+        border-radius: 20px;
       }
 
       .hero-visual {
@@ -832,7 +970,7 @@
       .cta {
         flex-direction: column;
         align-items: start;
-        padding: 24px;
+        padding: 32px 24px;
       }
     }
   </style>
