@@ -1420,42 +1420,391 @@
       }
 
       main {
-        padding: 18px 14px 36px;
+        padding: 14px 12px 32px;
       }
 
       .hero {
-        padding: 26px 20px;
-        border-radius: 23px;
+        gap: 14px;
+        padding: 20px 16px;
+        border-radius: 22px;
+      }
+
+      .hero-stage {
+        order: -1;
+        min-height: auto;
+      }
+
+      .stage-card {
+        width: auto;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .logo-frame {
+        width: 92px;
+        padding: 11px;
+        border-radius: 26%;
+        box-shadow: 0 10px 22px rgba(18, 63, 112, 0.14);
+        transform: none;
+      }
+
+      .stage-chips {
+        display: none;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin-bottom: 10px;
+        font-size: .7rem;
+        padding: 5px 11px 5px 9px;
+      }
+
+      h1 {
+        font-size: 1.72rem;
+        line-height: 1.18;
+      }
+
+      .hero-desc {
+        margin-top: 10px;
+        font-size: .86rem;
+        line-height: 1.65;
+      }
+
+      .hero-actions {
+        justify-content: center;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        flex: 1 1 140px;
+        justify-content: center;
+        padding: 11px 14px;
+        font-size: .8rem;
+        border-radius: 13px;
       }
 
       .hero-stats {
-        grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-        gap: 8px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+        margin: 16px auto 0;
       }
 
       .stat-pill {
-        padding: 10px;
+        padding: 9px 6px;
+        border-radius: 13px;
+        text-align: center;
       }
 
-      .two,
-      .structure {
-        grid-template-columns: 1fr;
+      .stat-pill strong {
+        font-size: .86rem;
+      }
+
+      .stat-pill span {
+        font-size: .66rem;
+      }
+
+      .section {
+        margin-top: 26px;
       }
 
       .section-heading {
         align-items: flex-start;
         flex-direction: column;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section-heading h2 {
+        font-size: 1.24rem;
+      }
+
+      .section-heading p {
+        font-size: .79rem;
+      }
+
+      .two,
+      .structure {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+      }
+
+      .icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 11px;
+        border-radius: 12px;
+        font-size: 1.1rem;
+      }
+
+      .card h3 {
+        font-size: 1rem;
+        margin-bottom: 7px;
+      }
+
+      .card p {
+        font-size: .85rem;
+        line-height: 1.65;
+      }
+
+      .quick-badges {
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .quick-badge {
+        padding: 5px 10px;
+        font-size: .72rem;
+      }
+
+      .values {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 7px;
+        margin-top: 12px;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+
+      .values::-webkit-scrollbar {
+        display: none;
+      }
+
+      .value-btn {
+        flex: none;
+        padding: 7px 12px;
+        font-size: .75rem;
+      }
+
+      .value-detail {
+        margin-top: 10px;
+        padding: 10px 12px;
+        font-size: .8rem;
+        min-height: auto;
+      }
+
+      /* Mobile Division Tabs instead of 3 stacked cards */
+      .explorer-shell {
+        padding: 14px;
+        border-radius: 19px;
+      }
+
+      .explorer-shell .three {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+
+      .explorer-shell .three::-webkit-scrollbar {
+        display: none;
+      }
+
+      .focus-card {
+        flex: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        width: auto;
+        padding: 8px 13px;
+        border-radius: 99px;
+      }
+
+      .focus-card:hover {
+        transform: none;
+      }
+
+      .focus-card .icon {
+        width: 28px;
+        height: 28px;
+        margin-bottom: 0;
+        border-radius: 9px;
+        font-size: .9rem;
+      }
+
+      .focus-card h3 {
+        margin: 0;
+        font-size: .78rem;
+        white-space: nowrap;
+      }
+
+      .focus-card p,
+      .focus-card-cta {
+        display: none;
+      }
+
+      .explorer-panel {
+        margin-top: 12px;
+        gap: 14px;
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .explorer-panel-main {
+        flex: 1 1 100%;
+      }
+
+      .explorer-panel h3 {
+        font-size: 1.02rem;
+      }
+
+      .explorer-panel p {
+        font-size: .83rem;
+        line-height: 1.6;
+      }
+
+      .explorer-topics {
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .topic-pill {
+        padding: 4px 10px;
+        font-size: .71rem;
+      }
+
+      .explorer-panel-side {
+        width: 100%;
+      }
+
+      .explorer-panel-side .btn-primary {
+        width: 100%;
+        justify-content: center;
+        padding: 11px 14px;
+        font-size: .82rem;
+      }
+
+      /* Mobile Structure Compact List */
+      .structure-toolbar {
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .filter-group {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+
+      .filter-group::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-btn {
+        flex: none;
+        padding: 7px 13px;
+        font-size: .76rem;
+      }
+
+      .filter-count {
+        display: none;
+      }
+
+      .structure-item {
+        padding: 11px 12px;
+        gap: 11px;
+        border-radius: 15px;
+      }
+
+      .avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        font-size: 1.3rem;
+      }
+
+      .role-badge {
+        padding: 2px 7px;
+        font-size: .63rem;
+        margin-bottom: 2px;
+      }
+
+      .structure-item strong {
+        font-size: .85rem;
+      }
+
+      .structure-item span.member-names {
+        font-size: .73rem;
+      }
+
+      .structure-action {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        font-size: .85rem;
+      }
+
+      .note {
+        margin-top: 10px;
+        font-size: .72rem;
+      }
+
+      /* Mobile FAQ, CTA & Lightbox */
+      .faq-trigger {
+        padding: 14px 16px;
+        font-size: .86rem;
+      }
+
+      .faq-content p {
+        padding: 0 16px 14px;
+        font-size: .82rem;
       }
 
       .cta {
         align-items: flex-start;
         flex-direction: column;
-        padding: 24px 20px;
+        gap: 14px;
+        padding: 20px 18px;
+        border-radius: 20px;
+      }
+
+      .cta h2 {
+        font-size: 1.08rem;
+      }
+
+      .cta p {
+        font-size: .82rem;
+      }
+
+      .cta-actions {
+        width: 100%;
+      }
+
+      .cta a {
+        flex: 1 1 135px;
+        justify-content: center;
+        padding: 11px 14px;
+        font-size: .82rem;
+      }
+
+      .lightbox {
+        padding: 12px;
+      }
+
+      .lightbox-card {
+        padding: 16px;
+        border-radius: 22px;
       }
 
       footer {
         justify-content: center;
         text-align: center;
+        padding: 14px 14px 24px;
       }
     }
   </style>
@@ -1481,7 +1830,7 @@
           <a href="#explore">Eksplorasi</a>
           <a href="#structure">Struktur</a>
           <a href="#faq">Info</a>
-          <a href="galeri.html">Galeri</a>
+          <a href="galeri-modern.html">Galeri</a>
           <a class="nav-cta" href="https://app.ictclubsmkn2cikbar.web.id/" target="_blank" rel="noopener">
             Aplikasi <i class="bi bi-arrow-up-right"></i>
           </a>
@@ -1507,7 +1856,7 @@
 
           <div class="hero-actions">
             <a class="btn-primary" href="#explore"><i class="bi bi-compass"></i> Jelajahi Divisi</a>
-            <a class="btn-secondary" href="galeri.html"><i class="bi bi-images"></i> Lihat Galeri Kegiatan</a>
+            <a class="btn-secondary" href="galeri-modern.html"><i class="bi bi-images"></i> Lihat Galeri Kegiatan</a>
           </div>
 
           <div class="hero-stats" aria-label="Ringkasan ICT Club">
@@ -1609,7 +1958,7 @@
             <h2 id="activity-title">Ruang eksplorasi</h2>
             <p>Pilih salah satu fokus divisi untuk melihat detail kegiatan dan ketuanya.</p>
           </div>
-          <a class="section-link" href="galeri.html">Dokumentasi karya <i class="bi bi-arrow-right"></i></a>
+          <a class="section-link" href="galeri-modern.html">Dokumentasi karya <i class="bi bi-arrow-right"></i></a>
         </div>
 
         <div class="explorer-shell">
@@ -1841,7 +2190,7 @@
             </button>
             <div class="faq-content">
               <div class="faq-content-inner">
-                <p>Dokumentasi kegiatan tersedia di halaman <a href="galeri.html">Galeri</a>, sedangkan layanan anggota
+                <p>Dokumentasi kegiatan tersedia di halaman <a href="galeri-modern.html">Galeri</a>, sedangkan layanan anggota
                   dapat diakses melalui tautan resmi <a href="https://app.ictclubsmkn2cikbar.web.id/" target="_blank"
                     rel="noopener">Aplikasi ICT Club</a>.</p>
               </div>
@@ -1856,7 +2205,7 @@
           <p>Lihat dokumentasi kegiatan atau masuk ke aplikasi ICT Club.</p>
         </div>
         <div class="cta-actions">
-          <a class="cta-secondary" href="galeri.html"><i class="bi bi-images"></i> Buka galeri</a>
+          <a class="cta-secondary" href="galeri-modern.html"><i class="bi bi-images"></i> Buka galeri</a>
           <a href="https://app.ictclubsmkn2cikbar.web.id/" target="_blank" rel="noopener">
             Buka aplikasi <i class="bi bi-arrow-up-right"></i>
           </a>
